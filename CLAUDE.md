@@ -71,7 +71,7 @@ Abschnitte finden: `grep -n "// [A-Z]" index.html`, Methoden: `grep -n "^      \
 - Text: `--ink #1c1c1e`, `--text #3a3a3c`, `--mute #6c6c70`.
 - Akzent Petrol: `--p1 #0b6e79` (dunkel `#5cc8d4`), `--p1-soft`, `--on-p1`.
 - Status: `--ok`, `--ok-soft`, `--warn`, `--warn-soft`, `--danger`, `--danger-soft`.
-- `--radius 18px`, `--radius-s 12px`, `--shadow`, `--pop`, `--font` (Systemschrift/SF), `--add-tint`.
+- `--radius 18px`, `--radius-s 12px`, `--shadow`, `--pop`, `--scrim` (Abdunkeln hinter Modal/Seitenleiste), `--font` (Systemschrift/SF), `--add-tint`.
 - Aliasse für `ios-nav.js`: `--border`, `--accent`, `--card-hover`, `--muted`.
 - Status-Chips: `''` grau (Gemerkt/Zurückgezogen), `s-run`/`s-talk` Petrol, `s-ok` Grün, `s-no` Rot. Fristen: Rot überfällig, Orange heute.
 - Apple-Designsprache wie Dashboard/MigraLog/TravelBase: weiße Karten auf Grau, iOS-Segmente, Linien-Symbole aus `IC`, keine Emojis.
@@ -79,6 +79,9 @@ Abschnitte finden: `grep -n "// [A-Z]" index.html`, Methoden: `grep -n "^      \
 
 ## Konventionen
 - Kalenderdaten immer lokal (`toISO`, `fromISO`, `addDays`, `dayDiff`); `toISOString()` nur für Zeitstempel (`updated_at`, `archived_at`).
+- Bewegung: häufige Aktionen ≤ 250 ms (Tab-Wechsel 150 ms), Schließen sofort. Bestätigung per `pulse(el)` (Klasse `.did`, wie Dashboard),
+  Aufklappen per `x-transition:enter="rv" x-transition:enter-start="rv-from"` (clip-path). Kein `transform` auf `.detail.float`.
+- Handy: Tippflächen ≥ 44 px.
 - `localStorage`-Zugriffe in `try/catch`. Keys mit Präfix `jobtracker-`, Theme bleibt `overall-theme` (app-übergreifend).
 - Neue Symbole in `IC` mit `svg(...)` (24er-ViewBox, Linien-Stil). Neuer Status → `STATUSES`, ggf. `FILTERS`/`COLUMNS`/`CLOSED`/`RUNNING`/`ANSWERS` **und** Check-Constraints in der DB.
 - Geteilte Dateien: Original ändern, dann Kopien in allen Repos aktualisieren (`ios-nav.js` aus `mvs2-bot.github.io`).

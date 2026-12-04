@@ -35,7 +35,7 @@
       --p1: #0b6e79; --p1-soft: #e3f2f4; --on-p1: #fff;
       --ok: #248a3d; --ok-soft: #e4f4e8; --warn: #b25000; --warn-soft: #fdf0e3; --danger: #d70015; --danger-soft: #ffe6e8;
       --radius: 18px; --radius-s: 12px; --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 4px 14px rgba(0, 0, 0, .04);
-      --pop: 0 12px 40px rgba(0, 0, 0, .18), 0 0 0 .5px rgba(0, 0, 0, .06);
+      --pop: 0 12px 40px rgba(0, 0, 0, .18), 0 0 0 .5px rgba(0, 0, 0, .06); --scrim: rgba(0, 0, 0, .35);
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       /* Namen, die ios-nav.js erwartet */
       --border: var(--line); --accent: var(--p1); --card-hover: var(--hover); --muted: var(--mute);
@@ -46,7 +46,7 @@
       --ink: #f5f5f7; --text: #d1d1d6; --mute: #98989f;
       --p1: #5cc8d4; --p1-soft: #0f2a2e; --on-p1: #062a2f;
       --ok: #30d158; --ok-soft: #12291a; --warn: #ffb340; --warn-soft: #33240b; --danger: #ff6961; --danger-soft: #3a1412;
-      --shadow: none; --pop: 0 16px 48px rgba(0, 0, 0, .6), 0 0 0 .5px rgba(255, 255, 255, .08);
+      --shadow: none; --pop: 0 16px 48px rgba(0, 0, 0, .6), 0 0 0 .5px rgba(255, 255, 255, .08); --scrim: rgba(0, 0, 0, .55);
     }
     [x-cloak], [hidden] { display: none !important; }
     * { box-sizing: border-box; }
@@ -77,6 +77,10 @@
     .icon-btn { position: relative; overflow: hidden; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--card); color: var(--ink); box-shadow: var(--shadow);
       display: inline-grid; place-items: center; padding: 0; transition: background .15s; flex: none; }
     .icon-btn:hover { background: var(--hover); }
+    /* Mond ↔ Sonne: weich überblenden (Unschärfe + Skalierung) statt hart tauschen */
+    .theme-btn .ic { grid-area: 1 / 1; transition: opacity .2s, filter .2s, transform .2s; }
+    .theme-btn .sun, .dark .theme-btn .moon { opacity: 0; filter: blur(3px); transform: scale(.5) rotate(-40deg); }
+    .dark .theme-btn .sun { opacity: 1; filter: none; transform: none; }
     .icon-btn .ic { width: 18px; height: 18px; }
     .icon-btn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
     .icon-btn.add { background: var(--p1); color: var(--on-p1); }
@@ -87,7 +91,7 @@
 
     /* Kontomenü (wie MigraLog) */
     .me { position: relative; }
-    .pm-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 290px; max-width: calc(100vw - 32px); padding: 6px; color: var(--text); border-radius: 14px; box-shadow: var(--pop); background: var(--card); }
+    .pm-menu { overscroll-behavior: contain; position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 290px; max-width: calc(100vw - 32px); padding: 6px; color: var(--text); border-radius: 14px; box-shadow: var(--pop); background: var(--card); }
     .pm-head { display: flex; gap: 10px; align-items: center; padding: 8px 10px 10px; min-width: 0; }
     .pm-head > div { min-width: 0; }
     .pm-head b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -177,6 +181,7 @@
     .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 6px;
       -webkit-mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 28px), transparent); }
     .chips::-webkit-scrollbar { display: none; }
+    .chips, .board { overscroll-behavior-x: contain; }   /* Wischen am Ende löst keine Zurück-Geste aus */
     .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 12px; border: 0; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); color: var(--ink);
       font-size: 13px; font-weight: 500; transition: background .15s, color .15s; }
     .chip:hover { background: var(--hover); }
@@ -209,6 +214,7 @@
     .d-bar .back { display: inline-flex; align-items: center; gap: 2px; border: 0; background: none; color: var(--p1); font-size: 16px; font-weight: 500; padding: 6px 0; }
     .d-bar .back .ic { width: 22px; height: 22px; }
     .d-bar .st { flex: 1; text-align: right; font-size: 12px; color: var(--mute); }
+    .st .ic, .status .ic { width: 13px; height: 13px; stroke-width: 2.4; margin-right: 3px; vertical-align: -2px; color: var(--ok); }
     .d-inner { max-width: 640px; margin: 0 auto; display: grid; gap: 14px; }
     .d-head .company { width: 100%; border: 0; background: none; outline: none; font-size: 24px; font-weight: 700; color: var(--ink); padding: 0; }
     .d-head .position { width: 100%; border: 0; background: none; outline: none; font-size: 16px; font-weight: 500; color: var(--text); padding: 2px 0 0; }
@@ -263,7 +269,9 @@
     /* Trefferfläche 44 px (Apple-Mindestmaß), sichtbarer Kreis 26 px; negativer Rand hält das Layout */
     .check { position: relative; flex: none; width: 44px; height: 44px; margin: -9px; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; color: transparent; padding: 0; }
     .check::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.8px var(--line); }
-    .check .ic { position: relative; width: 15px; height: 15px; stroke-width: 2.6; }
+    .check .ic { position: relative; width: 15px; height: 15px; stroke-width: 2.6; opacity: 0; filter: blur(2px); transform: scale(.5); transition: opacity .16s, filter .16s, transform .16s; }
+    .check[aria-pressed="true"] .ic { opacity: 1; filter: none; transform: none; }
+    .check::before { transition: background .16s, box-shadow .16s; }
     .check[aria-pressed="true"] { color: var(--on-p1); }
     .check[aria-pressed="true"]::before { background: var(--p1); box-shadow: none; }
     .task .txt { flex: 1; min-width: 0; }
@@ -307,8 +315,10 @@
     .btn.red { background: var(--danger-soft); color: var(--danger); }
 
     /* Neue Bewerbung */
-    .modal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .35); display: grid; align-items: end; justify-items: center; }
+    .modal-bg { position: fixed; inset: 0; z-index: 50; background: var(--scrim); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); overscroll-behavior: contain; display: grid; align-items: end; justify-items: center; }
     .modal { width: 100%; max-width: 520px; max-height: 92vh; overflow: auto; background: var(--bg); border-radius: 18px 18px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; }
+    /* Abdunkeln hinter der Seitenleiste (Desktop, Spaltenansicht): Klick daneben schließt */
+    .scrim { position: fixed; inset: 0; z-index: 39; background: var(--scrim); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
     .modal h2 { font-size: 20px; font-weight: 700; color: var(--ink); }
     .modal .btns { display: flex; gap: 10px; } .modal .btns .btn { flex: 1; min-height: 44px; }
 
@@ -331,7 +341,13 @@
     .load-gate .note { margin: 0 0 16px; font-size: 13px; }
     .spin { width: 18px; height: 18px; margin: 80px auto; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--mute); animation: spin .8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .fade-enter { animation: fade .3s ease both; }
+    .fade-enter { animation: fade .15s ease both; }   /* häufigste Aktion: kurz halten */
+    /* Bestätigung: kurz pulsieren (wie Dashboard feedback.js); nur auf kleine Elemente, nie auf .detail.float */
+    .did { animation: did .26s cubic-bezier(.3, 1.6, .5, 1); }
+    @keyframes did { 45% { transform: scale(1.1); } }
+    /* Aufklappen von oben freigeben (clip-path statt Deckkraft); Zuklappen sofort */
+    .rv { transition: clip-path .18s ease-out, opacity .18s ease-out; }
+    .rv-from { clip-path: inset(0 0 100% 0); opacity: 0; }
     /* nur Deckkraft: ein transform würde die fixierte Detailansicht im Bereich einsperren */
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
@@ -450,8 +466,15 @@
       .home .stats { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin: 0 -16px; padding: 2px 16px 8px;
         -webkit-mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 28px), transparent); }
       .home .stats::-webkit-scrollbar { display: none; }
+      .home .stats { overscroll-behavior-x: contain; }
       .home .stat { flex: 0 0 140px; scroll-snap-align: start; padding: 12px 14px; }
       .home .stat b { font-size: 22px; }
+      /* Tippflächen mindestens 44 px (Daumen) */
+      .status-now .tag.cur, .status-now .btn, .status-pick button, .chip, .quick .btn, .arch, .search { min-height: 44px; }
+      .status-now .btn { flex: 1; }   /* „Status weiter“: wichtigste Aktion, größtes Ziel */
+      .f a.go { width: 40px; height: 40px; }
+      .ev input[type="date"] { min-height: 40px; }
+      .d-bar .back { min-height: 44px; padding-right: 12px; }
       body.has-bar > .wrap { padding-bottom: calc(62px + 36px + env(safe-area-inset-bottom, 0px)); }
       .detail.float { padding-bottom: calc(62px + 36px + env(safe-area-inset-bottom, 0px)); }
       /* Neue Bewerbung mit leicht getöntem Hintergrund: hier kommt etwas Neues dazu */
@@ -463,7 +486,7 @@
     }
     
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .spin { animation: spin 1.6s linear infinite !important; } }
-    @media (prefers-reduced-transparency: reduce) { header, .d-bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+    @media (prefers-reduced-transparency: reduce) { header, .d-bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } .modal-bg, .scrim { -webkit-backdrop-filter: none; backdrop-filter: none; } }
   </style>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -483,6 +506,9 @@
 
   // Linien-Symbole (gleiche Strichstärke wie Dashboard und MigraLog)
   const svg = d => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+  // Bestätigung: Element kurz pulsieren lassen (Klasse .did, wie Dashboard)
+  const pulse = el => { if (!el) return; el.classList.remove('did'); void el.offsetWidth; el.classList.add('did');
+    el.addEventListener('animationend', () => el.classList.remove('did'), { once: true }); };
   const IC = {
     home:  svg('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'),
     list:  svg('<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>'),
@@ -565,8 +591,8 @@
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       </button>
       <button @click="toggleTheme()" class="icon-btn theme-btn" type="button" :aria-label="dark ? 'Zum hellen Modus wechseln' : 'Zum dunklen Modus wechseln'" :title="dark ? 'Hell' : 'Dunkel'">
-        <svg x-show="!dark" class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        <svg x-show="dark" x-cloak class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
       </button>
 
       <!-- Profilmenü wie in den anderen Apps -->
@@ -780,11 +806,12 @@
       </div>
 
       <!-- Detail: Handy Vollbild, Desktop rechte Spalte (bzw. Seitenleiste in der Spaltenansicht) -->
+      <div class="scrim" x-show="sel && wide && !wideList()" x-cloak x-transition.opacity.duration.150ms @click="closeApp()" aria-hidden="true"></div>
       <template x-if="cur()">
         <article class="detail" :class="{ float: !wideList() }" x-data="{ get a() { return cur() } }" @keydown.escape="closeApp()">
           <div class="d-bar">
             <button class="back" type="button" @click="closeApp()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Zurück</button>
-            <span class="st" x-text="saveStatus()"></span>
+            <span class="st" :class="{ ok: saveState === 'saved' }" x-html="saveLabel()"></span>
           </div>
           <div class="d-inner">
             <div class="card d-head c-full">
@@ -803,7 +830,7 @@
                 <a class="btn ghost small" x-show="a.contact_phone" :href="'tel:' + (a.contact_phone || '').replace(/[^\d+]/g, '')" x-html="IC.phone + 'Anrufen'"></a>
                 <a class="btn ghost small" x-show="isUrl(a.portal_url)" :href="a.portal_url" target="_blank" rel="noopener" x-html="IC.key + 'Portal'"></a>
               </div>
-              <div id="statusPick" class="status-pick" role="group" aria-label="Status" x-show="wide || statusOpen">
+              <div id="statusPick" class="status-pick" role="group" aria-label="Status" x-show="wide || statusOpen" x-transition:enter="rv" x-transition:enter-start="rv-from">
                 <template x-for="s in STATUSES" :key="s.id">
                   <button type="button" :class="s.kind" :aria-pressed="a.status === s.id" @click="setStatus(a, s.id); statusOpen = false" x-text="s.label"></button>
                 </template>
@@ -831,7 +858,7 @@
               <div class="sec-head"><h3>Fristen und To-dos</h3></div>
               <template x-for="t in tasksOf(a.id)" :key="t.id">
                 <div class="task" :class="{ done: t.done_at }">
-                  <button type="button" class="check" :aria-pressed="!!t.done_at" @click="toggleTask(t)" :aria-label="t.done_at ? 'Als offen markieren' : 'Erledigt'" x-html="IC.check"></button>
+                  <button type="button" class="check" :aria-pressed="!!t.done_at" @click="toggleTask(t, $el)" :aria-label="t.done_at ? 'Als offen markieren' : 'Erledigt'" x-html="IC.check"></button>
                   <span class="txt"><span class="t1" x-text="t.title"></span><span class="t2" :class="t.done_at ? '' : dueClass(t)" x-text="kindLabel(t.kind) + ' · ' + dueText(t, true)"></span></span>
                   <button type="button" class="x" @click="deleteTask(t)" aria-label="Löschen" x-html="IC.x"></button>
                 </div>
@@ -863,7 +890,7 @@
             <div class="card">
               <button type="button" class="sec-head fold" @click="toggleFold('contact')" :aria-expanded="isOpen('contact')" :disabled="wide">
                 <h3>Ansprechperson</h3><small class="note" x-show="!isOpen('contact')" x-text="a.contact_name || a.contact_email || 'leer'"></small><span x-show="!wide" x-html="IC.down"></span></button>
-              <div class="form" x-show="isOpen('contact')">
+              <div class="form" x-show="isOpen('contact')" x-transition:enter="rv" x-transition:enter-start="rv-from">
                 <label class="f"><span>Name</span><input x-model="a.contact_name" @input="queueSave(a)" maxlength="200" autocomplete="off"></label>
                 <label class="f"><span>E-Mail</span><input type="email" x-model="a.contact_email" @input="queueSave(a)" maxlength="320" autocomplete="off" inputmode="email">
                   <a class="go" x-show="a.contact_email" :href="'mailto:' + a.contact_email" aria-label="E-Mail schreiben" x-html="IC.mail"></a></label>
@@ -875,7 +902,7 @@
             <div class="card">
               <button type="button" class="sec-head fold" @click="toggleFold('portal')" :aria-expanded="isOpen('portal')" :disabled="wide">
                 <h3>Bewerberportal</h3><small class="note" x-show="!isOpen('portal')" x-text="a.portal_user || (isUrl(a.portal_url) ? 'Link gespeichert' : 'leer')"></small><span x-show="!wide" x-html="IC.down"></span></button>
-              <div x-show="isOpen('portal')">
+              <div x-show="isOpen('portal')" x-transition:enter="rv" x-transition:enter-start="rv-from">
               <div class="form">
                 <label class="f"><span>Portal</span><input type="url" x-model="a.portal_url" @input="queueSave(a)" maxlength="2000" placeholder="https://…" inputmode="url">
                   <a class="go" x-show="isUrl(a.portal_url)" :href="a.portal_url" target="_blank" rel="noopener" aria-label="Portal öffnen" x-html="IC.ext"></a></label>
@@ -894,7 +921,7 @@
               <button type="button" class="sec-head fold" @click="toggleFold('posting')" :aria-expanded="isOpen('posting')" :disabled="wide">
                 <h3>Stellenanzeige</h3><small class="note" style="margin:0" x-text="a._noPosting === true ? 'offline nicht geladen' : a.posting_text ? (a.posting_text.length < 1000 ? a.posting_text.length : (Math.round(a.posting_text.length / 100) / 10).toLocaleString('de-DE') + ' k') + ' Zeichen gesichert' : 'noch nicht gesichert'"></small><span x-show="!wide" x-html="IC.down"></span></button>
               <!-- === true: Alpine lässt disabled bei undefined gesetzt -->
-              <div class="area" x-show="isOpen('posting')"><textarea class="field posting" rows="4" maxlength="100000" x-model="a.posting_text" x-effect="a.posting_text; grow($el)" @input="queueSave(a)" :disabled="a._noPosting === true"
+              <div class="area" x-show="isOpen('posting')" x-transition:enter="rv" x-transition:enter-start="rv-from"><textarea class="field posting" rows="4" maxlength="100000" x-model="a.posting_text" x-effect="a.posting_text; grow($el)" @input="queueSave(a)" :disabled="a._noPosting === true"
                 placeholder="Text der Anzeige hier einfügen. Anzeigen gehen oft offline."></textarea></div>
             </div>
 
@@ -902,7 +929,7 @@
               <button class="btn ghost" type="button" @click="toggleArchive(a)" x-text="a.archived_at ? 'Aus dem Archiv holen' : 'Archivieren'"></button>
               <button class="btn red" type="button" @click="deleteApp(a)">Löschen</button>
             </div>
-            <p class="status c-full" :class="{ err: saveState === 'error' }" x-text="saveStatus()"></p>
+            <p class="status c-full" :class="{ err: saveState === 'error', ok: saveState === 'saved' }" x-html="saveLabel()"></p>
           </div>
         </article>
       </template>
@@ -917,7 +944,7 @@
           <div class="card list">
             <template x-for="t in g.tasks" :key="t.id">
               <div class="row" style="cursor:default">
-                <button type="button" class="check" :aria-pressed="!!t.done_at" @click="toggleTask(t)" aria-label="Erledigt" x-html="IC.check"></button>
+                <button type="button" class="check" :aria-pressed="!!t.done_at" @click="toggleTask(t, $el)" aria-label="Erledigt" x-html="IC.check"></button>
                 <button type="button" class="txt" style="border:0;background:none;text-align:left;padding:0;color:inherit" @click="openApp(t.application_id)">
                   <span class="t1" x-text="t.title"></span><span class="t2" x-text="kindLabel(t.kind) + ' · ' + appName(t.application_id)"></span>
                 </button>
@@ -1329,7 +1356,7 @@
         // Warteschlange zuerst, damit die Reihenfolge stimmt
         if (this.queueLen) { this.enqueue(op); await this.flushQueue(); return; }
         const r = await this.send(op);
-        if (r === 'ok' && this.saveState === 'saving') this.saveState = 'saved';
+        if (r === 'ok' && this.saveState === 'saving') { this.saveState = 'saved'; this.$nextTick(() => document.querySelectorAll('.detail .st.ok').forEach(pulse)); }
         if (r === 'ok' && op.t === 'jobtracker_applications' && op.op === 'upsert') this.refreshEvents(op.row.id);
         if (r === 'ok') this.writeCache();
       },
@@ -1411,6 +1438,7 @@
         a.updated_at = new Date().toISOString();
         // sofort in der Zeitleiste zeigen, die Datenbank schreibt den echten Eintrag
         this.events.push({ id: 'local-' + crypto.randomUUID(), application_id: a.id, status: s, changed_on: this.today(), _local: true });
+        this.$nextTick(() => { pulse(document.querySelector('.status-now .tag.cur')); pulse(document.querySelector('.bcard[data-id="' + a.id + '"]')); });
         this.saveApp(a);
       },
       toggleArchive(a) {
@@ -1437,7 +1465,8 @@
         this.nt = { title: '', kind: n.kind, due_date: '', due_time: '' };
         await this.run({ t: 'jobtracker_tasks', op: 'upsert', row });
       },
-      toggleTask(t) {
+      toggleTask(t, el) {
+        if (!t.done_at) pulse(el);
         this.run({ t: 'jobtracker_tasks', op: 'upsert', row: { ...pick(t, TASK_FIELDS), done_at: t.done_at ? null : new Date().toISOString() } });
       },
       deleteTask(t) { this.run({ t: 'jobtracker_tasks', op: 'delete', row: { id: t.id } }); },
@@ -1562,6 +1591,8 @@
         if (this.saveState === 'saving' || this.saveState === 'pending') return 'Speichert …';
         return this.lastSync ? 'Verbunden · zuletzt ' + this.lastSync.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : 'Verbunden';
       },
+      // wie saveStatus, bei „Gespeichert“ mit Häkchen
+      saveLabel() { const t = this.saveStatus(); return this.saveState === 'saved' ? '<span>' + IC.check + t + '</span>' : t; },
       saveStatus() {
         return { idle: '', pending: 'Änderungen …', saving: 'Speichert …', saved: 'Gespeichert',
           offline: 'Offline gespeichert. Wird synchronisiert, sobald du wieder online bist.',

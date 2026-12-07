@@ -5,11 +5,12 @@ Kein Build, kein npm: reines HTML/CSS/JS, Alpine.js + supabase-js per CDN. Sprac
 Produktentscheidungen in `PRODUCT.md`, Nutzersicht in `README.md`.
 
 ## Arbeitsweise (Token-Effizienz)
+- **Git: immer direkt auf `main`** (vorher `git pull --rebase`), keine Feature-Branches, keine Pull Requests, nie Force-Push. Hängt Code von einer noch nicht eingespielten Migration ab: erst nach Stefans „eingespielt“ pushen.
 - `index.html` (~1440 Zeilen) nie komplett lesen. Per `grep -n` den Abschnitt anspringen (Karte unten).
-- Vor dem PR selbst prüfen: JS-Syntax, Alpine-Bindings ↔ Methoden/Felder, IDs, Tokens statt harter Farben,
+- Vor dem Push selbst prüfen: JS-Syntax, Alpine-Bindings ↔ Methoden/Felder, IDs, Tokens statt harter Farben,
   Spalten ↔ Schema in `supabase-core`, Hell + Dunkel, Handy (< 768 px), Tablet hoch (768–899 px) + Desktop (≥ 900 px).
 - **Bei jeder Änderung `V=P+"vNN"` in `sw.js` hochzählen.** Neue Datei → in `CORE` von `sw.js` aufnehmen.
-- Bei Änderung an Architektur, Struktur oder Schema diese Datei im selben PR anpassen (max. 150 Zeilen).
+- Bei Änderung an Architektur, Struktur oder Schema diese Datei im selben Commit anpassen (max. 150 Zeilen).
 - Keine Secrets. Im Code ist nur der öffentliche Publishable Key erlaubt, niemals `service_role`/secret Key.
 
 ## Dateien
@@ -51,7 +52,7 @@ Abschnitte finden: `grep -n "// [A-Z]" index.html`, Methoden: `grep -n "^      \
 - Gemeinsames Core-Projekt (`SUPABASE_URL`/`SUPABASE_ANON_KEY` in `index.html`), supabase-js `2.45.4`, Alpine `3.14.1` (jsDelivr).
   CDN-Versionen auch in `EXTRA` von `sw.js` pflegen.
 - **Schema liegt ausschließlich im Repo `supabase-core`** (Migration `20261103090000_jobtracker_core.sql`, Test `jobtracker_core_test.sql`).
-  Schemaänderung = dort neue Migration (Präfix `jobtracker_`), eigener abgestimmter PR.
+  Schemaänderung = dort neue Migration (Präfix `jobtracker_`), eigener abgestimmter Commit dort.
 - Tabellen: `jobtracker_applications`, `jobtracker_events` (Status-Verlauf, schreibt Trigger `jobtracker_log_status` bei Insert/Statuswechsel),
   `jobtracker_tasks`. `created_at`/`updated_at` setzt die DB. Check-Constraints (Status, `work_mode`, `kind`, Längen) beachten.
 - RPCs: `jobtracker_is_member`, `overall_app_role(p_app)`; außerdem `overall_profiles` (Name, Avatar) und Storage-Bucket `avatars` (signierte URL).
